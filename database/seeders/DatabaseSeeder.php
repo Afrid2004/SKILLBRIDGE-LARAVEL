@@ -20,7 +20,9 @@ class DatabaseSeeder extends Seeder
         // run role create
         $this->call([
             RoleSeeder::class,
-            PermissionSeeder::class
+            PermissionSeeder::class,
+            CategorySeeder::class,
+            SkillSeeder::class
         ]);
 
         User::factory()->create([

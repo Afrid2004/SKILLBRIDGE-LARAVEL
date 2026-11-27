@@ -45,7 +45,7 @@
                         class="w-full h-9 sm:h-10  px-3 rounded-lg border border-slate-200 bg-white text-sm text-slate-800 placeholder:text-slate-400 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/10">
 
                     @error('email')
-                        <p class="mt-1.5 text-[10px] text-red-500">
+                        <p class="mt-1.5 text-xs text-red-500">
                             {{ $message }}
                         </p>
                     @enderror
@@ -69,7 +69,7 @@
                     </div>
 
                     @error('password')
-                        <p class="mt-1.5 text-[10px] text-red-500">
+                        <p class="mt-1.5 text-xs text-red-500">
                             {{ $message }}
                         </p>
                     @enderror
