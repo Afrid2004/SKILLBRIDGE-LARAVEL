@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminProjectController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
@@ -12,15 +13,25 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware(['auth', 'verified'])->group(function () {
-  // dashboard index
-  Route::get('/dashboard',  function () {
+
+  // Dashboard
+  Route::get('/dashboard', function () {
     return view('dashboard.index');
   })->name('dashboard');
 
-  // my projects 
-  Route::resource('/dashboard/my-projects', ProjectController::class)
-    ->names('dashboard.my-projects')
-    ->except(['destroy']);
+  // Client Projects
+  Route::middleware('role:client')->group(function () {
+    Route::resource('/dashboard/my-projects', ProjectController::class)
+      ->names('dashboard.my-projects')
+      ->except(['destroy']);
+  });
+
+  // Admin Projects
+  Route::middleware('role:admin|super admin')->group(function () {
+    Route::get('/dashboard/projects', [AdminProjectController::class, 'index'])->name('admin.projects.index');
+    Route::get('/dashboard/projects/{id}', [AdminProjectController::class, 'show'])->name('admin.projects.show');
+    Route::patch('/dashboard/projects/{id}/status', [AdminProjectController::class, 'updateStatus'])->name('admin.projects.updateStatus');
+  });
 });
 
 Route::middleware('auth')->group(function () {
