@@ -7,7 +7,17 @@ use Illuminate\Http\Request;
 
 class AdminProjectController extends Controller
 {
+
     public function index()
+    {
+        $projects = Project::with(['client', 'category'])
+            ->where('is_active', true)
+            ->latest()
+            ->get();
+        return view('dashboard.admin.projects.index', compact('projects'));
+    }
+
+    public function pendingProjects()
     {
         $projects = Project::with(['client', 'category'])
             ->where('status', 'pending')
@@ -15,7 +25,7 @@ class AdminProjectController extends Controller
             ->latest()
             ->get();
 
-        return view('dashboard.admin.projects.index', compact('projects'));
+        return view('dashboard.admin.pending-projects.index', compact('projects'));
     }
 
     public function show($id)
@@ -42,7 +52,7 @@ class AdminProjectController extends Controller
         ]);
 
         return redirect()
-            ->route('admin.projects.index')
+            ->route('dashboard.admin.pending-projects.index')
             ->with('success', 'Project status updated successfully!');
     }
 }

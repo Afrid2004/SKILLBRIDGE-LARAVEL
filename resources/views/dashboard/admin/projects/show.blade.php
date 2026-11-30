@@ -9,7 +9,7 @@
                 <p class="mt-1 text-sm text-slate-500">Review this project before approval.</p>
             </div>
 
-            <a href="{{ route('admin.projects.index') }}"
+            <a href="{{ url()->previous() }}"
                 class="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50">
                 <i class="bi bi-arrow-left"></i>
                 Back to Projects
@@ -107,27 +107,56 @@
             </div>
         @endif
 
-        <div class="flex flex-wrap justify-end gap-3 rounded-xl border border-slate-200 bg-white p-5">
-            <form action="{{ route('admin.projects.updateStatus', $project->id) }}" method="POST">
-                @csrf
-                @method('PATCH')
-                <input type="hidden" name="status" value="rejected">
-                <button type="submit" onclick="return confirm('Are you sure you want to reject this project?')"
-                    class="rounded-lg border border-red-300 px-5 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50">
-                    Reject Project
-                </button>
-            </form>
+        @if ($project->status === 'pending')
+            {
+            <div class="flex flex-wrap justify-end gap-3 rounded-xl border border-slate-200 bg-white p-5">
+                <form action="{{ route('admin.pending-projects.updateStatus', $project->id) }}" method="POST">
+                    @csrf
+                    @method('PATCH')
+                    <input type="hidden" name="status" value="rejected">
+                    <button type="submit" onclick="return confirm('Are you sure you want to reject this project?')"
+                        class="rounded-lg border border-red-300 px-5 py-2.5 text-sm font-medium text-red-600 hover:bg-red-50">
+                        Reject Project
+                    </button>
+                </form>
 
-            <form action="{{ route('admin.projects.updateStatus', $project->id) }}" method="POST">
-                @csrf
-                @method('PATCH')
-                <input type="hidden" name="status" value="open">
-                <button type="submit" onclick="return confirm('Are you sure you want to approve this project?')"
-                    class="rounded-lg bg-green-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-green-700">
-                    Approve Project
-                </button>
-            </form>
-        </div>
+                <form action="{{ route('admin.pending-projects.updateStatus', $project->id) }}" method="POST">
+                    @csrf
+                    @method('PATCH')
+                    <input type="hidden" name="status" value="open">
+                    <button type="submit" onclick="return confirm('Are you sure you want to approve this project?')"
+                        class="rounded-lg bg-green-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-green-700">
+                        Approve Project
+                    </button>
+                </form>
+            </div>
+            }
+        @else
+            @if ($project->status === 'open')
+                <div
+                    class="flex flex-col gap-2 rounded-xl border border-green-200 bg-green-50 p-4 text-sm text-green-700 sm:flex-row sm:items-center sm:justify-between">
+                    <div class="flex items-center gap-2 font-medium">
+                        <i class="bi bi-check-circle-fill"></i>
+                        Project Approved Successfully!
+                    </div>
+                    <p>
+                        Approved at {{ $project->updated_at->format('d M Y, h:i A') }}
+                    </p>
+                </div>
+            @elseif ($project->status === 'rejected')
+                <div
+                    class="flex flex-col gap-2 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700 sm:flex-row sm:items-center sm:justify-between">
+                    <div class="flex items-center gap-2 font-medium">
+                        <i class="bi bi-x-circle-fill"></i>
+                        Project Rejected!
+                    </div>
+                    <p>
+                        Rejected at {{ $project->updated_at->format('d M Y, h:i A') }}
+                    </p>
+                </div>
+            @endif
+        @endif
+
 
     </div>
 @endsection

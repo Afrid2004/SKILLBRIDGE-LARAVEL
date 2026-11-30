@@ -28,9 +28,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
   // Admin Projects
   Route::middleware('role:admin|super admin')->group(function () {
+    // projects
     Route::get('/dashboard/projects', [AdminProjectController::class, 'index'])->name('admin.projects.index');
     Route::get('/dashboard/projects/{id}', [AdminProjectController::class, 'show'])->name('admin.projects.show');
-    Route::patch('/dashboard/projects/{id}/status', [AdminProjectController::class, 'updateStatus'])->name('admin.projects.updateStatus');
+
+    // pending projects
+    Route::get('/dashboard/pending-projects', [AdminProjectController::class, 'pendingProjects'])->name('admin.pending-projects.index');
+    Route::patch('/dashboard/pending-projects/{id}/status', [AdminProjectController::class, 'updateStatus'])->name('admin.pending-projects.updateStatus');
   });
 });
 

@@ -103,13 +103,13 @@
                         @endcan
 
                         @can(['manage all projects', 'approve projects'])
-                            <a href="#"
+                            <a href="{{ route('admin.pending-projects.index') }}"
                                 class="sidebar-link flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-slate-600 hover:bg-slate-100"
                                 title="Pending Projects">
                                 <i class="bi bi-clock-history text-lg"></i>
                                 <span class="sidebar-label">Pending Projects</span>
                             </a>
-                            <a href="#"
+                            <a href="{{ route('admin.projects.index') }}"
                                 class="sidebar-link flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-slate-600 hover:bg-slate-100"
                                 title="All Projects">
                                 <i class="bi bi-briefcase text-lg"></i>
