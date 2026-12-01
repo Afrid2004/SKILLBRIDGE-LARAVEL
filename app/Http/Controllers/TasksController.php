@@ -2,63 +2,61 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Project;
 use App\Models\Tasks;
 use Illuminate\Http\Request;
 
 class TasksController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
-        return view('tasks.index');
+        $projects = Project::with(['client', 'category', 'skills'])
+            ->where('status', 'open')
+            ->where('is_active', true)
+            ->where(function ($query) {
+                $query->whereNull('deadline')
+                    ->orWhereDate('deadline', '>=', today());
+            })
+            ->latest()
+            ->get();
+
+        return view('tasks.index', compact('projects'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
         //
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
         //
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Tasks $tasks)
+    public function show($id)
     {
-        //
+        $project = Project::with(['client', 'category', 'skills'])
+            ->where('status', 'open')
+            ->where('is_active', true)
+            ->where(function ($query) {
+                $query->whereNull('deadline')
+                    ->orWhereDate('deadline', '>=', today());
+            })
+            ->findOrFail($id);
+
+        return view('tasks.show', compact('project'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Tasks $tasks)
     {
         //
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Tasks $tasks)
     {
         //
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Tasks $tasks)
     {
         //

@@ -1,261 +1,146 @@
 @extends('layouts.frontend.app')
 
-@section('title', 'Design a logo & brand kit for Dhaka food startup - SkillBridge')
-@section('meta_description', 'View task details, requirements, budget and client information on SkillBridge.')
+@section('title', $project->title . ' - SkillBridge')
+@section('meta_description', Str::limit($project->description, 160))
 
 @section('content')
 
     <section class="bg-slate-50 py-15">
         <div class="container">
 
-            <!-- Main Layout -->
             <div class="grid grid-cols-12 gap-7">
 
-                <!-- Main Task Content -->
-                <div class="col-span-8">
+                <!-- Main Content -->
+                <div class="col-span-12 lg:col-span-8">
 
                     <div class="bg-primary-light border border-slate-200 rounded-2xl p-4 md:p-6">
 
                         <!-- Breadcrumb -->
-                        <div class="flex flex-wrap items-center gap-1.5 text-[11px] md:text-xs text-slate-500 mb-3">
-                            <a href="#" class="hover:text-primary duration-150">
-                                Home
-                            </a>
-
+                        <div class="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 mb-3">
+                            <a href="{{ url('/') }}" class="hover:text-primary">Home</a>
                             <span>/</span>
-
-                            <a href="#" class="hover:text-primary duration-150">
-                                Design
-                            </a>
-
+                            <a href="{{ route('tasks.index') }}" class="hover:text-primary">Browse Tasks</a>
                             <span>/</span>
-
-                            <span class="text-slate-700">
-                                Logo & brand kit
-                            </span>
+                            <span class="text-slate-700">{{ $project->category->name ?? 'Project' }}</span>
                         </div>
 
-                        <!-- Task Title -->
-                        <h1 class="text-2xl md:text-3xl font-semibold leading-tight text-slate-900">
-                            Design a logo & brand kit for Dhaka food startup
+                        <!-- Title -->
+                        <h1 class="text-2xl md:text-3xl font-semibold text-slate-900">
+                            {{ $project->title }}
                         </h1>
 
-                        <!-- Task Meta -->
-                        <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mt-3 text-[11px] md:text-xs text-slate-500">
+                        <!-- Meta -->
+                        <div class="flex flex-wrap items-center gap-3 mt-3 text-xs text-slate-500">
 
                             <span class="px-2 py-1 rounded-full bg-blue-50 text-primary font-medium">
-                                Open
+                                {{ ucfirst(str_replace('_', ' ', $project->status)) }}
                             </span>
 
                             <span class="flex items-center gap-1">
                                 <i class="bi bi-clock"></i>
-                                Posted 2 hours ago
+                                Posted {{ $project->created_at->diffForHumans() }}
                             </span>
 
-                            <span class="hidden sm:inline">
-                                •
-                            </span>
-
-                            <span>
-                                Ends in 3 days
-                            </span>
-
-                            <span class="hidden sm:inline">
-                                •
-                            </span>
-
-                            <span class="flex items-center gap-1">
-                                <i class="bi bi-eye"></i>
-                                214 views
-                            </span>
-
-                            <span class="hidden sm:inline">
-                                •
-                            </span>
-
-                            <span class="flex items-center gap-1">
-                                <i class="bi bi-people"></i>
-                                14 proposals
-                            </span>
+                            @if ($project->deadline)
+                                <span>•</span>
+                                <span>
+                                    @if ($project->deadline->isToday())
+                                        Ends today
+                                    @else
+                                        {{ $project->deadline->diffForHumans() }}
+                                    @endif
+                                </span>
+                            @endif
 
                         </div>
 
                         <!-- Description -->
                         <div class="mt-6">
+                            <h2 class="text-sm font-semibold text-slate-900 mb-3">
+                                Project Description
+                            </h2>
 
-                            <p class="text-sm leading-6 text-slate-600">
-                                We are launching "Dhaka Bites", a cloud kitchen in Dhanmondi.
-                                Need a complete brand kit: primary logo + Bangla version,
-                                menu card (A3), Facebook cover + 5 post templates, packaging
-                                sticker. Style: modern, appetizing, red/orange palette.
-                                Source files (AI/Figma) required. One revision round included.
+                            <p class="text-sm leading-7 text-slate-600 whitespace-pre-line">
+                                {{ $project->description }}
                             </p>
-
                         </div>
 
-                        <!-- Required Skills -->
+                        <!-- Skills -->
                         <div class="mt-6">
-
                             <h2 class="text-sm font-semibold text-slate-900 mb-3">
-                                Required skills
+                                Required Skills
                             </h2>
 
                             <div class="flex flex-wrap gap-2">
-
-                                <span
-                                    class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-600">
-                                    Logo Design
-                                </span>
-
-                                <span
-                                    class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-600">
-                                    Branding
-                                </span>
-
-                                <span
-                                    class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-600">
-                                    Illustrator
-                                </span>
-
-                                <span
-                                    class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-600">
-                                    Figma
-                                </span>
-
+                                @forelse ($project->skills->where('pivot.is_active', true) as $skill)
+                                    <span
+                                        class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-600">
+                                        {{ $skill->name }}
+                                    </span>
+                                @empty
+                                    <p class="text-xs text-slate-400">No skills specified.</p>
+                                @endforelse
                             </div>
-
                         </div>
 
                         <!-- Attachments -->
-                        <div class="mt-6">
+                        @if ($project->attachments && count($project->attachments))
+                            <div class="mt-6">
 
-                            <h2 class="text-sm font-semibold text-slate-900 mb-3">
-                                Attachments <span class="text-slate-400">(3)</span>
-                            </h2>
+                                <h2 class="text-sm font-semibold text-slate-900 mb-3">
+                                    Attachments ({{ count($project->attachments) }})
+                                </h2>
 
-                            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
 
-                                <!-- Attachment 01 -->
-                                <a href="#"
-                                    class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-white hover:border-primary/30 hover:bg-blue-50/30 duration-150">
+                                    @foreach ($project->attachments as $attachment)
+                                        <a href="{{ asset('storage/' . $attachment['path']) }}" target="_blank"
+                                            class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-white hover:border-primary/30">
 
-                                    <div
-                                        class="w-9 h-9 shrink-0 rounded-lg bg-blue-50 text-primary flex items-center justify-center">
-                                        <i class="bi bi-file-earmark-text"></i>
-                                    </div>
+                                            <div
+                                                class="w-9 h-9 shrink-0 rounded-lg bg-blue-50 text-primary flex items-center justify-center">
+                                                <i class="bi bi-file-earmark"></i>
+                                            </div>
 
-                                    <div class="min-w-0">
-                                        <p class="text-xs font-medium text-slate-700 truncate">
-                                            brief.pdf
-                                        </p>
+                                            <div class="min-w-0">
+                                                <p class="text-xs font-medium text-slate-700 truncate">
+                                                    {{ $attachment['name'] }}
+                                                </p>
 
-                                        <p class="text-[11px] text-slate-400 mt-0.5">
-                                            2.1 MB
-                                        </p>
-                                    </div>
+                                                <p class="text-[11px] text-slate-400 mt-0.5">
+                                                    View attachment
+                                                </p>
+                                            </div>
 
-                                </a>
+                                        </a>
+                                    @endforeach
 
-                                <!-- Attachment 02 -->
-                                <a href="#"
-                                    class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-white hover:border-primary/30 hover:bg-blue-50/30 duration-150">
-
-                                    <div
-                                        class="w-9 h-9 shrink-0 rounded-lg bg-blue-50 text-primary flex items-center justify-center">
-                                        <i class="bi bi-image"></i>
-                                    </div>
-
-                                    <div class="min-w-0">
-                                        <p class="text-xs font-medium text-slate-700 truncate">
-                                            sample-menu.jpg
-                                        </p>
-
-                                        <p class="text-[11px] text-slate-400 mt-0.5">
-                                            840 KB
-                                        </p>
-                                    </div>
-
-                                </a>
-
-                                <!-- Attachment 03 -->
-                                <a href="#"
-                                    class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-white hover:border-primary/30 hover:bg-blue-50/30 duration-150">
-
-                                    <div
-                                        class="w-9 h-9 shrink-0 rounded-lg bg-blue-50 text-primary flex items-center justify-center">
-                                        <i class="bi bi-file-earmark-zip"></i>
-                                    </div>
-
-                                    <div class="min-w-0">
-                                        <p class="text-xs font-medium text-slate-700 truncate">
-                                            brand-refs.zip
-                                        </p>
-
-                                        <p class="text-[11px] text-slate-400 mt-0.5">
-                                            12 MB
-                                        </p>
-                                    </div>
-
-                                </a>
-
+                                </div>
                             </div>
-
-                        </div>
+                        @endif
 
                         <!-- About Client -->
                         <div class="mt-6">
 
                             <h2 class="text-sm font-semibold text-slate-900 mb-3">
-                                About the client
+                                About the Client
                             </h2>
 
-                            <div
-                                class="border border-slate-200 rounded-xl p-3 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="border border-slate-200 rounded-xl p-3 bg-white flex items-center gap-3">
 
-                                <div class="flex items-center gap-3 min-w-0">
-
-                                    <div
-                                        class="w-10 h-10 shrink-0 rounded-full overflow-hidden bg-slate-100 border border-slate-200">
-                                        <img src="{{ asset('/assets/images/client.webp') }}" alt="Client"
-                                            class="w-full h-full object-cover">
-                                    </div>
-
-                                    <div class="min-w-0">
-
-                                        <div class="flex items-center gap-1.5">
-
-                                            <h3 class="text-sm font-semibold text-slate-800 truncate">
-                                                Tanvir Hasan
-                                            </h3>
-
-                                            <i class="bi bi-patch-check-fill text-primary text-xs"></i>
-
-                                        </div>
-
-                                        <p class="text-[11px] text-slate-500 mt-0.5">
-                                            Dhanmondi, Dhaka
-                                            <span class="mx-1">•</span>
-                                            18 tasks posted
-                                            <span class="mx-1">•</span>
-                                            94% hire rate
-                                        </p>
-
-                                    </div>
-
+                                <div
+                                    class="w-10 h-10 shrink-0 rounded-full overflow-hidden bg-slate-100 border border-slate-200 flex items-center justify-center">
+                                    <i class="bi bi-person text-xl text-slate-400"></i>
                                 </div>
 
-                                <div class="flex items-center gap-1.5 shrink-0">
+                                <div class="min-w-0">
+                                    <h3 class="text-sm font-semibold text-slate-800">
+                                        {{ $project->client->name ?? 'Unknown Client' }}
+                                    </h3>
 
-                                    <i class="bi bi-star-fill text-amber-500 text-xs"></i>
-
-                                    <span class="text-xs font-semibold text-slate-700">
-                                        4.8
-                                    </span>
-
-                                    <span class="text-[11px] text-slate-400">
-                                        (32)
-                                    </span>
-
+                                    <p class="text-[11px] text-slate-500 mt-0.5">
+                                        Client on SkillBridge
+                                    </p>
                                 </div>
 
                             </div>
@@ -267,111 +152,81 @@
                 </div>
 
                 <!-- Sidebar -->
-                <aside class="col-span-4">
+                <aside class="col-span-12 lg:col-span-4">
 
                     <div class="lg:sticky lg:top-5 space-y-5">
 
-                        <!-- Budget & Action -->
+                        <!-- Budget -->
                         <div class="bg-primary-light border border-slate-200 rounded-2xl p-4">
 
-                            <div>
+                            <p class="text-[11px] text-slate-500">
+                                Budget ({{ ucfirst($project->budget_type) }})
+                            </p>
 
-                                <p class="text-[11px] text-slate-500">
-                                    Budget (fixed price)
-                                </p>
+                            <p class="text-2xl md:text-3xl font-semibold text-slate-900 mt-1">
+                                BDT {{ number_format($project->budget_min, 0) }}
+                                - {{ number_format($project->budget_max, 0) }}
+                            </p>
 
-                                <p class="text-2xl md:text-3xl font-semibold text-slate-900 leading-none mt-1">
-                                    BDT 8,500
-                                </p>
+                            <p class="text-[11px] text-slate-500 mt-2">
+                                {{ ucfirst($project->experience_level) }} Level
+                            </p>
 
-                                <p class="text-[11px] text-slate-500 mt-1">
-                                    Intermediate
-                                    <span class="mx-1">•</span>
-                                    Est. 5–7 days
-                                </p>
-
-                            </div>
-
-                            <!-- Submit Proposal -->
                             <a href="#"
                                 class="mt-4 w-full h-11 rounded-xl bg-primary text-primary-light flex items-center justify-center text-xs font-semibold hover:bg-primary-dark duration-150">
-                                Submit a proposal
+                                Submit a Proposal
                             </a>
 
-                            <!-- Save -->
                             <button type="button"
-                                class="mt-4 w-full h-9 rounded-xl border border-slate-200 bg-white text-slate-700 flex items-center justify-center gap-2 text-xs font-medium hover:border-primary hover:text-primary duration-150">
+                                class="mt-3 w-full h-9 rounded-xl border border-slate-200 bg-white text-slate-700 flex items-center justify-center gap-2 text-xs font-medium hover:border-primary hover:text-primary">
                                 <i class="bi bi-heart"></i>
-                                Save task
+                                Save Project
                             </button>
-
-                            <p class="text-[10px] text-slate-500 text-center mt-3">
-                                14 proposals already
-                                <span class="mx-1">•</span>
-                                16 connects left
-                            </p>
 
                         </div>
 
-                        <!-- Task Facts -->
+                        <!-- Project Facts -->
                         <div class="bg-primary-light border border-slate-200 rounded-2xl p-4">
 
                             <h2 class="text-sm font-semibold text-slate-900 mb-4">
-                                Task facts
+                                Project Facts
                             </h2>
 
                             <div class="divide-y divide-slate-200">
 
-                                <!-- Deadline -->
                                 <div class="flex items-center justify-between gap-4 py-3 first:pt-0">
-
-                                    <span class="text-xs text-slate-500">
-                                        Deadline
-                                    </span>
-
+                                    <span class="text-xs text-slate-500">Category</span>
                                     <span class="text-xs text-slate-700 font-medium text-right">
-                                        12 Oct 2026
+                                        {{ $project->category->name ?? 'N/A' }}
                                     </span>
-
                                 </div>
 
-                                <!-- Location -->
                                 <div class="flex items-center justify-between gap-4 py-3">
-
-                                    <span class="text-xs text-slate-500">
-                                        Location
+                                    <span class="text-xs text-slate-500">Budget Type</span>
+                                    <span class="text-xs text-slate-700 font-medium">
+                                        {{ ucfirst($project->budget_type) }}
                                     </span>
-
-                                    <span class="text-xs text-slate-700 font-medium text-right">
-                                        Remote / Dhaka
-                                    </span>
-
                                 </div>
 
-                                <!-- Payment -->
                                 <div class="flex items-center justify-between gap-4 py-3">
-
-                                    <span class="text-xs text-slate-500">
-                                        Payment
+                                    <span class="text-xs text-slate-500">Experience</span>
+                                    <span class="text-xs text-slate-700 font-medium">
+                                        {{ ucfirst($project->experience_level) }}
                                     </span>
-
-                                    <span class="text-xs text-slate-700 font-medium text-right">
-                                        Escrow via bKash
-                                    </span>
-
                                 </div>
 
-                                <!-- Fee -->
+                                <div class="flex items-center justify-between gap-4 py-3">
+                                    <span class="text-xs text-slate-500">Deadline</span>
+                                    <span class="text-xs text-slate-700 font-medium text-right">
+                                        {{ $project->deadline ? $project->deadline->format('d M Y') : 'Not specified' }}
+                                    </span>
+                                </div>
+
                                 <div class="flex items-center justify-between gap-4 pt-3">
-
-                                    <span class="text-xs text-slate-500">
-                                        Fee
+                                    <span class="text-xs text-slate-500">Posted</span>
+                                    <span class="text-xs text-slate-700 font-medium">
+                                        {{ $project->created_at->format('d M Y') }}
                                     </span>
-
-                                    <span class="text-xs text-slate-700 font-medium text-right">
-                                        10% (paid by client)
-                                    </span>
-
                                 </div>
 
                             </div>
@@ -382,17 +237,12 @@
                         <div class="rounded-2xl bg-amber-100 border border-amber-200 p-4">
 
                             <div class="flex items-start gap-2.5">
-
                                 <i class="bi bi-shield-check text-amber-700 text-sm mt-0.5 shrink-0"></i>
 
                                 <p class="text-[11px] leading-5 text-amber-900">
-                                    <span class="font-semibold">
-                                        Safety tip:
-                                    </span>
-                                    never pay outside SkillBridge.
-                                    All payments are escrow-protected.
+                                    <span class="font-semibold">Safety tip:</span>
+                                    Always communicate and complete transactions through SkillBridge.
                                 </p>
-
                             </div>
 
                         </div>

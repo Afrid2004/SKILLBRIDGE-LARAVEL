@@ -15,23 +15,21 @@
                 </h1>
 
                 <p class="mt-1.5 text-sm text-slate-500">
-                    3,412 open tasks across Bangladesh
+                    {{ $projects->count() }} open tasks available
                     <span class="mx-1">•</span>
-                    budgets in BDT
+                    Budgets in BDT
                 </p>
             </div>
 
             <!-- Search Area -->
             <div class="bg-primary-light border border-slate-200 rounded-2xl p-2.5 md:p-3 mb-6 md:mb-7">
-
                 <form class="grid grid-cols-1 md:grid-cols-[1fr_190px_auto] gap-2">
 
                     <!-- Search Input -->
                     <div class="relative">
-                        <i class="bi bi-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm">
-                        </i>
+                        <i class="bi bi-search absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
 
-                        <input type="text" placeholder="Search by keyword, skill or location..."
+                        <input type="text" placeholder="Search by keyword or skill..."
                             class="w-full h-11 md:h-12 rounded-xl border border-slate-200 bg-white pl-10 pr-4 text-sm text-slate-700 placeholder:text-slate-400 outline-none focus:border-primary focus:ring-2 focus:ring-primary/10">
                     </div>
 
@@ -49,8 +47,7 @@
                         </select>
 
                         <i
-                            class="bi bi-chevron-down absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-slate-700 text-xs">
-                        </i>
+                            class="bi bi-chevron-down absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-slate-700 text-xs"></i>
                     </div>
 
                     <!-- Search Button -->
@@ -105,7 +102,7 @@
                                 </label>
 
                                 <label class="flex items-center gap-2.5 cursor-pointer">
-                                    <input type="radio" name="budget" checked class="w-4 h-4 accent-primary">
+                                    <input type="radio" name="budget" class="w-4 h-4 accent-primary">
                                     <span class="text-sm text-slate-600">
                                         BDT 1,000 – BDT 5,000
                                     </span>
@@ -129,7 +126,7 @@
                         </div>
 
                         <!-- Category -->
-                        <div class="mb-6">
+                        <div>
                             <h3 class="text-xs font-semibold text-slate-900 mb-3">
                                 Category
                             </h3>
@@ -138,56 +135,24 @@
 
                                 <label class="flex items-center gap-2.5 cursor-pointer">
                                     <input type="checkbox" class="w-4 h-4 accent-primary">
-                                    <span class="text-sm text-slate-600">
-                                        Design <span class="text-slate-400">(2,140)</span>
-                                    </span>
+                                    <span class="text-sm text-slate-600">Design</span>
                                 </label>
 
                                 <label class="flex items-center gap-2.5 cursor-pointer">
                                     <input type="checkbox" class="w-4 h-4 accent-primary">
-                                    <span class="text-sm text-slate-600">
-                                        Development <span class="text-slate-400">(1,860)</span>
-                                    </span>
+                                    <span class="text-sm text-slate-600">Development</span>
                                 </label>
 
                                 <label class="flex items-center gap-2.5 cursor-pointer">
                                     <input type="checkbox" class="w-4 h-4 accent-primary">
-                                    <span class="text-sm text-slate-600">
-                                        Writing <span class="text-slate-400">(1,240)</span>
-                                    </span>
+                                    <span class="text-sm text-slate-600">Writing</span>
                                 </label>
 
                                 <label class="flex items-center gap-2.5 cursor-pointer">
                                     <input type="checkbox" class="w-4 h-4 accent-primary">
-                                    <span class="text-sm text-slate-600">
-                                        Marketing <span class="text-slate-400">(980)</span>
-                                    </span>
+                                    <span class="text-sm text-slate-600">Marketing</span>
                                 </label>
 
-                            </div>
-                        </div>
-
-                        <!-- Location -->
-                        <div>
-                            <h3 class="text-xs font-semibold text-slate-900 mb-3">
-                                Location
-                            </h3>
-
-                            <div class="relative">
-                                <select
-                                    class="appearance-none w-full h-10 rounded-xl border border-slate-200 bg-white px-3 pr-9 text-sm text-slate-700 outline-none focus:border-primary">
-                                    <option>Anywhere in BD</option>
-                                    <option>Dhaka</option>
-                                    <option>Chattogram</option>
-                                    <option>Sylhet</option>
-                                    <option>Rajshahi</option>
-                                    <option>Khulna</option>
-                                    <option>Remote</option>
-                                </select>
-
-                                <i
-                                    class="bi bi-chevron-down absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-xs text-slate-600">
-                                </i>
                             </div>
                         </div>
 
@@ -201,8 +166,11 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
 
                         <p class="text-sm text-slate-500">
-                            Showing <span class="font-medium text-slate-700">1–8</span>
-                            of <span class="font-medium text-slate-700">3,412</span>
+                            Showing
+                            <span class="font-medium text-slate-700">
+                                {{ $projects->count() }}
+                            </span>
+                            open projects
                         </p>
 
                         <div class="relative w-full sm:w-auto">
@@ -212,12 +180,10 @@
                                 <option>Oldest first</option>
                                 <option>Budget: High to Low</option>
                                 <option>Budget: Low to High</option>
-                                <option>Most proposals</option>
                             </select>
 
                             <i
-                                class="bi bi-chevron-down absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-xs text-slate-600">
-                            </i>
+                                class="bi bi-chevron-down absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-xs text-slate-600"></i>
                         </div>
 
                     </div>
@@ -225,291 +191,118 @@
                     <!-- Task Cards -->
                     <div class="space-y-4">
 
-                        <!-- Task 01 -->
-                        <article
-                            class="bg-primary-light border border-slate-200 rounded-2xl p-4 md:p-5 hover:border-blue-200 hover:shadow-md hover:shadow-slate-200/50 duration-200">
+                        @forelse ($projects as $project)
 
-                            <div class="flex flex-col">
+                            <article
+                                class="bg-primary-light border border-slate-200 rounded-2xl p-4 md:p-5 hover:border-blue-200 hover:shadow-md hover:shadow-slate-200/50 duration-200">
 
-                                <div class="flex items-start justify-between gap-3">
+                                <div class="flex flex-col">
 
-                                    <div class="min-w-0">
-                                        <h2 class="text-base md:text-lg font-semibold text-slate-900 leading-6">
-                                            Design a logo & brand kit for Dhaka food startup
-                                        </h2>
+                                    <!-- Title and Status -->
+                                    <div class="flex items-start justify-between gap-3">
 
-                                        <div class="flex items-center gap-1.5 mt-2 text-xs text-slate-500">
-                                            <i class="bi bi-geo-alt"></i>
-                                            <span>Rahim Traders</span>
-                                            <span>•</span>
-                                            <span>Dhaka</span>
+                                        <div class="min-w-0">
+                                            <h2 class="text-base md:text-lg font-semibold text-slate-900 leading-6">
+                                                {{ $project->title }}
+                                            </h2>
+
+                                            <div class="flex flex-wrap items-center gap-1.5 mt-2 text-xs text-slate-500">
+                                                <i class="bi bi-person"></i>
+
+                                                <span>
+                                                    {{ $project->client->name ?? 'Unknown Client' }}
+                                                </span>
+
+                                                <span>•</span>
+
+                                                <span>
+                                                    {{ $project->category->name ?? 'Uncategorized' }}
+                                                </span>
+                                            </div>
                                         </div>
+
+                                        <span
+                                            class="shrink-0 px-2.5 py-1 rounded-full bg-blue-50 text-primary text-[11px] font-medium">
+                                            Open
+                                        </span>
+
                                     </div>
 
-                                    <span
-                                        class="shrink-0 px-2.5 py-1 rounded-full bg-blue-50 text-primary text-[11px] font-medium">
-                                        Open
-                                    </span>
+                                    <!-- Description -->
+                                    <p class="mt-3 text-sm text-slate-600 leading-6 max-w-4xl">
+                                        {{ Str::limit($project->description, 180) }}
+                                    </p>
+
+                                    <!-- Skills -->
+                                    <div class="flex flex-wrap gap-2 mt-3">
+
+                                        @foreach ($project->skills as $skill)
+                                            @if ($skill->pivot->is_active)
+                                                <span
+                                                    class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-600">
+                                                    {{ $skill->name }}
+                                                </span>
+                                            @endif
+                                        @endforeach
+
+                                    </div>
+
+                                    <!-- Project Footer -->
+                                    <div
+                                        class="border-t border-slate-200 mt-4 pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+
+                                        <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+
+                                            <span class="font-semibold text-slate-900 text-sm md:text-base">
+                                                BDT {{ number_format($project->budget_min) }}
+                                                -
+                                                {{ number_format($project->budget_max) }}
+                                            </span>
+
+                                            <span class="flex items-center gap-1.5 text-xs text-slate-500">
+                                                <i class="bi bi-bar-chart"></i>
+                                                {{ ucfirst($project->experience_level) }}
+                                            </span>
+
+                                            <span class="flex items-center gap-1.5 text-xs text-slate-500">
+                                                <i class="bi bi-calendar"></i>
+
+                                                @if ($project->deadline)
+                                                    Deadline: {{ $project->deadline->format('d M Y') }}
+                                                @else
+                                                    No deadline
+                                                @endif
+                                            </span>
+
+                                        </div>
+
+                                        <a href="{{ route('tasks.show', $project->id) }}"
+                                            class="w-full sm:w-auto text-center px-4 py-2.5 rounded-xl bg-primary text-primary-light text-xs font-semibold hover:bg-primary-dark duration-150">
+                                            View task
+                                        </a>
+
+                                    </div>
 
                                 </div>
+                            </article>
 
-                                <p class="mt-3 text-sm text-slate-600 leading-6 max-w-4xl">
-                                    Need a modern logo, menu design and Facebook cover.
-                                    Must deliver source files and support one revision round...
+                        @empty
+
+                            <div class="bg-primary-light border border-slate-200 rounded-2xl py-12 text-center">
+
+                                <i class="bi bi-inbox text-4xl text-slate-300"></i>
+
+                                <h3 class="mt-3 font-semibold text-slate-700">
+                                    No Projects Available
+                                </h3>
+
+                                <p class="mt-1 text-sm text-slate-500">
+                                    There are currently no open projects available.
                                 </p>
 
-                                <div class="flex flex-wrap gap-2 mt-3">
-
-                                    <span
-                                        class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-600">
-                                        Logo Design
-                                    </span>
-
-                                    <span
-                                        class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-600">
-                                        Branding
-                                    </span>
-
-                                    <span
-                                        class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-600">
-                                        Illustrator
-                                    </span>
-
-                                </div>
-
-                                <div
-                                    class="border-t border-slate-200 mt-4 pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-
-                                    <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-
-                                        <span class="font-semibold text-slate-900 text-sm md:text-base">
-                                            BDT 8,500
-                                        </span>
-
-                                        <span class="flex items-center gap-1.5 text-xs text-slate-500">
-                                            <i class="bi bi-people"></i>
-                                            14 proposals
-                                        </span>
-
-                                        <span class="flex items-center gap-1.5 text-xs text-red-500">
-                                            <i class="bi bi-clock"></i>
-                                            3 days left
-                                        </span>
-
-                                    </div>
-
-                                    <a href="#"
-                                        class="w-full sm:w-auto text-center px-4 py-2.5 rounded-xl bg-primary text-primary-light text-xs font-semibold hover:bg-primary-dark duration-150">
-                                        View task
-                                    </a>
-
-                                </div>
-
                             </div>
-                        </article>
 
-                        <!-- Task 02 -->
-                        <article
-                            class="bg-primary-light border border-slate-200 rounded-2xl p-4 md:p-5 hover:border-blue-200 hover:shadow-md hover:shadow-slate-200/50 duration-200">
-
-                            <div class="flex flex-col">
-
-                                <div class="flex items-start justify-between gap-3">
-
-                                    <div class="min-w-0">
-                                        <h2 class="text-base md:text-lg font-semibold text-slate-900 leading-6">
-                                            Urgent: Translate 20-page company profile (English → Bangla)
-                                        </h2>
-
-                                        <div class="flex items-center gap-1.5 mt-2 text-xs text-slate-500">
-                                            <i class="bi bi-geo-alt"></i>
-                                            <span>Padma Group</span>
-                                            <span>•</span>
-                                            <span>Motijheel, Dhaka</span>
-                                        </div>
-                                    </div>
-
-                                    <span
-                                        class="shrink-0 px-2.5 py-1 rounded-full bg-blue-50 text-primary text-[11px] font-medium">
-                                        Open
-                                    </span>
-
-                                </div>
-
-                                <p class="mt-3 text-sm text-slate-600 leading-6 max-w-4xl">
-                                    Need a professional Bangla translation of a 20-page
-                                    company profile with accurate formatting and proofreading...
-                                </p>
-
-                                <div class="flex flex-wrap gap-2 mt-3">
-
-                                    <span
-                                        class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-600">
-                                        Translation
-                                    </span>
-
-                                    <span
-                                        class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-600">
-                                        Bangla
-                                    </span>
-
-                                    <span
-                                        class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-600">
-                                        Proofreading
-                                    </span>
-
-                                </div>
-
-                                <div
-                                    class="border-t border-slate-200 mt-4 pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-
-                                    <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-
-                                        <span class="font-semibold text-slate-900 text-sm md:text-base">
-                                            BDT 4,200
-                                        </span>
-
-                                        <span class="flex items-center gap-1.5 text-xs text-slate-500">
-                                            <i class="bi bi-people"></i>
-                                            31 proposals
-                                        </span>
-
-                                        <span class="flex items-center gap-1.5 text-xs text-red-500">
-                                            <i class="bi bi-clock"></i>
-                                            1 day left
-                                        </span>
-
-                                    </div>
-
-                                    <a href="#"
-                                        class="w-full sm:w-auto text-center px-4 py-2.5 rounded-xl bg-primary text-primary-light text-xs font-semibold hover:bg-primary-dark duration-150">
-                                        View task
-                                    </a>
-
-                                </div>
-
-                            </div>
-                        </article>
-
-                        <!-- Task 03 -->
-                        <article
-                            class="bg-primary-light border border-slate-200 rounded-2xl p-4 md:p-5 hover:border-blue-200 hover:shadow-md hover:shadow-slate-200/50 duration-200">
-
-                            <div class="flex flex-col">
-
-                                <div class="flex items-start justify-between gap-3">
-
-                                    <div class="min-w-0">
-                                        <h2 class="text-base md:text-lg font-semibold text-slate-900 leading-6">
-                                            Facebook ads setup + 10 creatives for Eid campaign
-                                        </h2>
-
-                                        <div class="flex items-center gap-1.5 mt-2 text-xs text-slate-500">
-                                            <i class="bi bi-geo-alt"></i>
-                                            <span>StyleMart</span>
-                                            <span>•</span>
-                                            <span>Uttara, Dhaka</span>
-                                        </div>
-                                    </div>
-
-                                    <span
-                                        class="shrink-0 px-2.5 py-1 rounded-full bg-blue-50 text-primary text-[11px] font-medium">
-                                        Open
-                                    </span>
-
-                                </div>
-
-                                <p class="mt-3 text-sm text-slate-600 leading-6 max-w-4xl">
-                                    Looking for a Facebook ads expert to set up campaigns
-                                    and create engaging visuals for an upcoming Eid promotion...
-                                </p>
-
-                                <div class="flex flex-wrap gap-2 mt-3">
-
-                                    <span
-                                        class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-600">
-                                        Facebook Ads
-                                    </span>
-
-                                    <span
-                                        class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-600">
-                                        Meta Ads
-                                    </span>
-
-                                    <span
-                                        class="px-2.5 py-1 rounded-md bg-slate-50 border border-slate-200 text-xs text-slate-600">
-                                        Canva
-                                    </span>
-
-                                </div>
-
-                                <div
-                                    class="border-t border-slate-200 mt-4 pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-
-                                    <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-
-                                        <span class="font-semibold text-slate-900 text-sm md:text-base">
-                                            BDT 6,500
-                                        </span>
-
-                                        <span class="flex items-center gap-1.5 text-xs text-slate-500">
-                                            <i class="bi bi-people"></i>
-                                            18 proposals
-                                        </span>
-
-                                        <span class="flex items-center gap-1.5 text-xs text-red-500">
-                                            <i class="bi bi-clock"></i>
-                                            2 days left
-                                        </span>
-
-                                    </div>
-
-                                    <a href="#"
-                                        class="w-full sm:w-auto text-center px-4 py-2.5 rounded-xl bg-primary text-primary-light text-xs font-semibold hover:bg-primary-dark duration-150">
-                                        View task
-                                    </a>
-
-                                </div>
-
-                            </div>
-                        </article>
-
-                    </div>
-
-                    <!-- Pagination -->
-                    <div class="flex items-center justify-center gap-2 mt-7">
-
-                        <a href="#"
-                            class="w-9 h-9 rounded-lg border border-slate-200 bg-primary-light flex items-center justify-center text-slate-400">
-                            <i class="bi bi-chevron-left text-xs"></i>
-                        </a>
-
-                        <a href="#"
-                            class="w-9 h-9 rounded-lg bg-primary text-primary-light flex items-center justify-center text-sm font-medium">
-                            1
-                        </a>
-
-                        <a href="#"
-                            class="w-9 h-9 rounded-lg border border-slate-200 bg-primary-light flex items-center justify-center text-sm text-slate-600 hover:border-primary hover:text-primary duration-150">
-                            2
-                        </a>
-
-                        <a href="#"
-                            class="w-9 h-9 rounded-lg border border-slate-200 bg-primary-light flex items-center justify-center text-sm text-slate-600 hover:border-primary hover:text-primary duration-150">
-                            3
-                        </a>
-
-                        <span class="px-1 text-slate-400">...</span>
-
-                        <a href="#"
-                            class="w-9 h-9 rounded-lg border border-slate-200 bg-primary-light flex items-center justify-center text-sm text-slate-600 hover:border-primary hover:text-primary duration-150">
-                            12
-                        </a>
-
-                        <a href="#"
-                            class="w-9 h-9 rounded-lg border border-slate-200 bg-primary-light flex items-center justify-center text-slate-600 hover:border-primary hover:text-primary duration-150">
-                            <i class="bi bi-chevron-right text-xs"></i>
-                        </a>
+                        @endforelse
 
                     </div>
 
@@ -555,7 +348,7 @@
                         </label>
 
                         <label class="flex items-center gap-2.5">
-                            <input type="radio" name="mobile_budget" checked class="w-4 h-4 accent-primary">
+                            <input type="radio" name="mobile_budget" class="w-4 h-4 accent-primary">
                             <span class="text-sm text-slate-600">BDT 1,000 – BDT 5,000</span>
                         </label>
 
@@ -573,7 +366,7 @@
                 </div>
 
                 <!-- Mobile Category -->
-                <div class="mb-6">
+                <div>
                     <h3 class="text-xs font-semibold text-slate-900 mb-3">
                         Category
                     </h3>
@@ -601,51 +394,6 @@
                         </label>
 
                     </div>
-                </div>
-
-                <!-- Mobile Skills -->
-                <div class="mb-6">
-                    <h3 class="text-xs font-semibold text-slate-900 mb-3">
-                        Skills
-                    </h3>
-
-                    <div class="flex flex-wrap gap-2">
-
-                        <span class="px-2.5 py-1 rounded-md bg-blue-50 text-primary text-xs">
-                            Figma
-                        </span>
-
-                        <span class="px-2.5 py-1 rounded-md bg-blue-50 text-primary text-xs">
-                            WordPress
-                        </span>
-
-                        <span class="px-2.5 py-1 rounded-md bg-blue-50 text-primary text-xs">
-                            SEO
-                        </span>
-
-                        <span class="px-2.5 py-1 rounded-md bg-blue-50 text-primary text-xs">
-                            Video
-                        </span>
-
-                    </div>
-                </div>
-
-                <!-- Mobile Location -->
-                <div>
-                    <h3 class="text-xs font-semibold text-slate-900 mb-3">
-                        Location
-                    </h3>
-
-                    <select
-                        class="w-full h-11 rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-700 outline-none focus:border-primary">
-                        <option>Anywhere in BD</option>
-                        <option>Dhaka</option>
-                        <option>Chattogram</option>
-                        <option>Sylhet</option>
-                        <option>Rajshahi</option>
-                        <option>Khulna</option>
-                        <option>Remote</option>
-                    </select>
                 </div>
 
                 <button type="button"
