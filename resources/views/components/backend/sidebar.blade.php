@@ -144,12 +144,68 @@
                 </div>
             @endrole
 
+
+            {{-- ================= FREELANCER MENU ================= --}}
+            @role('freelancer')
+                <div class="mt-6">
+                    <div class="space-y-1">
+
+                        @can('browse projects')
+                            <a href="{{ route('tasks.index') }}"
+                                class="sidebar-link flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-primary"
+                                title="Browse Tasks">
+                                <i class="bi bi-briefcase text-lg"></i>
+                                <span class="sidebar-label">Browse Tasks</span>
+                            </a>
+                        @endcan
+
+                        @can('view proposals')
+                            <a href="#"
+                                class="sidebar-link flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-primary"
+                                title="My Proposals">
+                                <i class="bi bi-file-earmark-text text-lg"></i>
+                                <span class="sidebar-label">My Proposals</span>
+                            </a>
+                        @endcan
+
+                        @can('view own contracts')
+                            <a href="#"
+                                class="sidebar-link flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-primary"
+                                title="My Contracts">
+                                <i class="bi bi-file-earmark-check text-lg"></i>
+                                <span class="sidebar-label">My Contracts</span>
+                            </a>
+                        @endcan
+
+                        @can('view own earnings')
+                            <a href="#"
+                                class="sidebar-link flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-primary"
+                                title="My Earnings">
+                                <i class="bi bi-wallet2 text-lg"></i>
+                                <span class="sidebar-label">My Earnings</span>
+                            </a>
+                        @endcan
+
+                        @can('view messages')
+                            <a href="#"
+                                class="sidebar-link flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-primary"
+                                title="Messages">
+                                <i class="bi bi-chat-dots text-lg"></i>
+                                <span class="sidebar-label">Messages</span>
+                            </a>
+                        @endcan
+
+                    </div>
+                </div>
+            @endrole
+
+
             {{-- ================= COMMON ACCOUNT ================= --}}
             <div class="mt-6">
                 <p class="sidebar-label mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.15em] text-slate-400">
                     Account</p>
                 <div class="space-y-1">
-                    <a href="#"
+                    <a href="{{ route('dashboard.my-profile') }}"
                         class="sidebar-link flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-primary"
                         title="My Profile">
                         <i class="bi bi-person-circle h-5 w-5 shrink-0 text-lg"></i>
@@ -157,11 +213,6 @@
                     </a>
                 </div>
             </div>
-
-
-
-
-
 
             {{-- এখানে শুধু Admin Role থাকা ইউজারই Menu-গুলো দেখতে পাবে। তাহলে @can কখন লাগবে? যেকোনো Role-এর এমন ইউজার Menu-টি দেখতে পাবে, যার manage users Permission আছে। --}}
             {{-- role wise sidebar using spite optional --}}

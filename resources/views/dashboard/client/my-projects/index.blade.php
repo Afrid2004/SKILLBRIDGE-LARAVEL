@@ -89,8 +89,8 @@
                                 <div>
                                     <p class="text-xs text-slate-400">Budget</p>
                                     <p class="mt-1 font-semibold text-slate-800">
-                                        ${{ number_format((float) $project->budget_min, 2) }} -
-                                        ${{ number_format((float) $project->budget_max, 2) }}</p>
+                                        BDT {{ number_format((float) $project->budget_min, 2) }} -
+                                        BDT {{ number_format((float) $project->budget_max, 2) }}</p>
                                 </div>
                                 <a href="{{ route('dashboard.my-projects.show', $project) }}"
                                     class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-500 transition hover:bg-slate-100"

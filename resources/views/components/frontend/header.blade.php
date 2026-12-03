@@ -55,14 +55,48 @@ $menus = [
                 {{-- desktop and mobile --}}
                 <div class="flex items-center gap-3">
                     {{-- auth menu --}}
+
                     <div class="hidden sm:flex items-center justify-center gap-2">
-                        <a href="/login"
-                            class="text-sm rounded-4xl border border-gray-200/70 px-4 py-2 hover:bg-gray-100 duration-150">Log
-                            in</a>
-                        <a href="/register"
-                            class="text-sm rounded-4xl px-4 py-2 bg-secondary duration-150 text-primary-light hover:bg-primary">Sign
-                            up free</a>
+
+                        @auth
+                            @php
+                                $name = explode(' ', auth()->user()->name);
+                                $initials = strtoupper(
+                                    substr($name[0], 0, 1) . (isset($name[1]) ? substr($name[1], 0, 1) : ''),
+                                );
+                            @endphp
+                            <a href="#"
+                                class="flex items-center gap-2 text-sm rounded-4xl border pr-3 border-gray-200/70 p-2 hover:bg-gray-100 duration-150">
+                                <span
+                                    class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-xs font-semibold">
+                                    {{ $initials }}
+                                </span>
+                                <span class="font-medium text-slate-700">
+                                    {{ auth()->user()->name }}
+                                </span>
+                            </a>
+
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit"
+                                    class="text-sm cursor-pointer rounded-4xl px-4 py-2 bg-secondary text-primary-light hover:bg-primary duration-150">
+                                    Logout
+                                </button>
+                            </form>
+                        @else
+                            <a href="{{ route('login') }}"
+                                class="text-sm rounded-4xl border border-gray-200/70 px-4 py-2 hover:bg-gray-100 duration-150">
+                                Log in
+                            </a>
+
+                            <a href="{{ route('register') }}"
+                                class="text-sm rounded-4xl px-4 py-2 bg-secondary text-primary-light hover:bg-primary duration-150">
+                                Sign up free
+                            </a>
+                        @endauth
+
                     </div>
+
 
                     {{-- mobile toggler --}}
                     <div

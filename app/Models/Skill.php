@@ -27,4 +27,8 @@ class Skill extends Model
             ->withPivot('is_active')
             ->withTimestamps();
     }
+    public function freelancerProfiles()
+    {
+        return $this->belongsToMany(FreelancerProfile::class, 'freelancer_profile_skills');
+    }
 }

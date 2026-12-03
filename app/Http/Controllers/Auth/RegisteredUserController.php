@@ -43,6 +43,11 @@ class RegisteredUserController extends Controller
         ]);
         // assigning role through spite permission 
         $user->assignRole($request->role);
+
+        // Automatically insert freelancer user ID
+        if ($request->role === 'freelancer') {
+            $user->freelancerProfile()->create();
+        }
         event(new Registered($user));
         return redirect()->route('login')->with("success", "Account created successfully! Please log in.");
     }

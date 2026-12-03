@@ -124,7 +124,7 @@
             <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
                     <label for="budget_min" class="mb-2 block text-sm font-medium text-slate-700">
-                        Minimum Budget ($) <span class="text-red-500">*</span>
+                        Minimum Budget (BDT) <span class="text-red-500">*</span>
                     </label>
                     <input type="number" name="budget_min" id="budget_min"
                         value="{{ old('budget_min', $project->budget_min ?? '') }}" min="0" step="0.01"
@@ -138,7 +138,7 @@
 
                 <div>
                     <label for="budget_max" class="mb-2 block text-sm font-medium text-slate-700">
-                        Maximum Budget ($) <span class="text-red-500">*</span>
+                        Maximum Budget (BDT) <span class="text-red-500">*</span>
                     </label>
                     <input type="number" name="budget_max" id="budget_max"
                         value="{{ old('budget_max', $project->budget_max ?? '') }}" min="0" step="0.01"

@@ -1,3 +1,4 @@
+<?php $alreadyApplied = false; ?>
 @extends('layouts.frontend.app')
 
 @section('title', $project->title . ' - SkillBridge')
@@ -157,6 +158,9 @@
                     <div class="lg:sticky lg:top-5 space-y-5">
 
                         <!-- Budget -->
+
+                        {{-- Budget & Project Actions --}}
+
                         <div class="bg-primary-light border border-slate-200 rounded-2xl p-4">
 
                             <p class="text-[11px] text-slate-500">
@@ -172,18 +176,53 @@
                                 {{ ucfirst($project->experience_level) }} Level
                             </p>
 
-                            <a href="#"
-                                class="mt-4 w-full h-11 rounded-xl bg-primary text-primary-light flex items-center justify-center text-xs font-semibold hover:bg-primary-dark duration-150">
-                                Submit a Proposal
-                            </a>
+                            @auth
+                                @if (auth()->user()->hasRole('client') && auth()->id() == $project->client_id)
+                                    <a href="{{ route('dashboard.my-projects.edit', $project->id) }}"
+                                        class="block w-full text-center bg-primary text-white py-3 rounded-xl font-medium mt-3 hover:opacity-90 transition">
+                                        <i class="bi bi-pencil-square mr-1"></i>
+                                        Manage Project
+                                    </a>
+                                @elseif (auth()->user()->hasRole('freelancer'))
+                                    @if ($project->deadline && $project->deadline->lt(today()))
+                                        <div
+                                            class="mt-3 text-center bg-red-50 border border-red-200 text-red-600 py-3 px-4 rounded-xl text-sm font-medium">
+                                            <i class="bi bi-clock-history mr-1"></i>
+                                            Application Deadline Passed
+                                        </div>
+                                    @elseif ($alreadyApplied)
+                                        <button type="button" disabled
+                                            class="w-full bg-slate-300 text-slate-600 py-3 rounded-xl font-medium mt-3 cursor-not-allowed">
+                                            <i class="bi bi-check-circle mr-1"></i>
+                                            Already Applied
+                                        </button>
+                                    @else
+                                        <a href="#"
+                                            class="block w-full text-center bg-primary text-white py-3 rounded-xl font-medium mt-3 hover:opacity-90 transition">
+                                            <i class="bi bi-send mr-1"></i>
+                                            Submit a Proposal
+                                        </a>
+                                    @endif
+                                @endif
+                            @else
+                                <a href="{{ route('login') }}"
+                                    class="block w-full text-center bg-primary text-white py-3 rounded-xl font-medium mt-3 hover:opacity-90 transition">
+                                    <i class="bi bi-box-arrow-in-right mr-1"></i>
+                                    Login to Apply
+                                </a>
 
-                            <button type="button"
-                                class="mt-3 w-full h-9 rounded-xl border border-slate-200 bg-white text-slate-700 flex items-center justify-center gap-2 text-xs font-medium hover:border-primary hover:text-primary">
-                                <i class="bi bi-heart"></i>
-                                Save Project
-                            </button>
+                            @endauth
+
+                            @if ($project->deadline)
+                                <p class="text-xs text-slate-500 mt-3">
+                                    <i class="bi bi-calendar-event mr-1"></i>
+                                    Deadline: {{ $project->deadline->format('d M Y') }}
+                                </p>
+                            @endif
 
                         </div>
+
+
 
                         <!-- Project Facts -->
                         <div class="bg-primary-light border border-slate-200 rounded-2xl p-4">

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminProjectController;
+use App\Http\Controllers\FreelancerProfileController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
@@ -18,6 +19,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
   Route::get('/dashboard', function () {
     return view('dashboard.index');
   })->name('dashboard');
+
+  // profile
+  Route::get('/dashboard/my-profile', [FreelancerProfileController::class, 'index'])->name('dashboard.my-profile');
+  Route::get('/dashboard/my-profile/{id}/edit', [FreelancerProfileController::class, 'edit'])->name('dashboard.my-profile.edit');
+  Route::put('/dashboard/my-profile/{id}', [FreelancerProfileController::class, 'update'])->name('dashboard.my-profile.update');
 
   // Client Projects
   Route::middleware('role:client')->group(function () {
