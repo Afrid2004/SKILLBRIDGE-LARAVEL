@@ -52,7 +52,7 @@ class AdminProjectController extends Controller
         ]);
 
         return redirect()
-            ->route('dashboard.admin.pending-projects.index')
+            ->route('admin.pending-projects.index')
             ->with('success', 'Project status updated successfully!');
     }
 }

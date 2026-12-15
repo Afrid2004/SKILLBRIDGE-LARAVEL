@@ -6,6 +6,7 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProjectController;
+use App\Http\Controllers\ProposalController;
 use App\Http\Controllers\TasksController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home.index');
@@ -55,4 +56,25 @@ require __DIR__ . '/auth.php';
 Route::get('/tasks/preview', function () {
   return view('tasks.show');
 })->name('tasks.preview');
-Route::resource("/tasks", TasksController::class);
+Route::get('/tasks', [TasksController::class, 'index'])
+  ->name('tasks.index');
+
+Route::get('/tasks/{id}', [TasksController::class, 'show'])
+  ->name('tasks.show');
+
+Route::get('/tasks/{id}/submit-proposal', [TasksController::class, 'submitProposal'])
+  ->middleware('auth')
+  ->name('tasks.submit-proposal');
+
+
+// Proposal Routes
+Route::middleware('auth')->group(function () {
+  Route::post('/proposals', [ProposalController::class, 'store'])
+    ->name('proposals.store');
+
+  Route::get('/proposals/{proposal}/edit', [ProposalController::class, 'edit'])
+    ->name('proposals.edit');
+
+  Route::put('/proposals/{proposal}', [ProposalController::class, 'update'])
+    ->name('proposals.update');
+});

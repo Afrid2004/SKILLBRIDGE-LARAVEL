@@ -52,4 +52,9 @@ class Project extends Model
             ->withPivot('is_active')
             ->withTimestamps();
     }
+
+    public function proposals()
+    {
+        return $this->hasMany(Proposal::class);
+    }
 }

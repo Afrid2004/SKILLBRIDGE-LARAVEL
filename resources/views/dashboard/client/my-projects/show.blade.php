@@ -16,12 +16,26 @@
                     Back
                 </a>
 
-                <a href="{{ route('dashboard.my-projects.edit', $project) }}"
-                    class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
-                    <i class="bi bi-pencil"></i>
-                    Edit Project
-                </a>
+                @if (!in_array($project->status, ['in_progress', 'completed']))
+                    <a href="{{ route('dashboard.my-projects.edit', $project) }}"
+                        class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
+                        <i class="bi bi-pencil"></i>
+                        Edit Project
+                    </a>
+                @else
+                    <button type="button" disabled title="This project cannot be edited"
+                        class="inline-flex cursor-not-allowed items-center gap-2 rounded-lg bg-slate-200 px-4 py-2 text-sm font-medium text-slate-500">
+                        <i class="bi bi-pencil"></i>
+                        Edit Project
+                    </button>
+                @endif
             </div>
+
+            @if (session('error'))
+                <div class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                    {{ session('error') }}
+                </div>
+            @endif
         </div>
 
         <div class="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">

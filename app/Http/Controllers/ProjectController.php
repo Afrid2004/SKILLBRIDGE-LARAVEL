@@ -111,7 +111,7 @@ class ProjectController extends Controller
             ->with('success', 'Project posted successfully!');
     }
 
-    // Show project details
+
     // Show project details
     public function show($id)
     {
@@ -125,18 +125,26 @@ class ProjectController extends Controller
     }
 
     // Show edit project page
+
+    // Show edit project page
     public function edit($id)
     {
         $project = Project::findOrFail($id);
-
-        abort_unless((int) $project->client_id === (int) auth()->id(), 403);
-
+        // Check project ownership
+        if ($project->client_id != auth()->id()) {
+            return redirect()
+                ->route('dashboard.my-projects.index')
+                ->with('error', 'You are not allowed to edit this project.');
+        }
+        // Prevent editing assigned or completed projects
+        if (in_array($project->status, ['in_progress', 'completed'])) {
+            return redirect()
+                ->route('dashboard.my-projects.show', $project->id)
+                ->with('error', 'This project can no longer be edited.');
+        }
         $categories = Category::where('is_active', true)->get();
-
         $skills = Skill::where('is_active', true)->get();
-
         $project->load('skills');
-
         return view('dashboard.client.my-projects.edit', compact(
             'project',
             'categories',
@@ -144,12 +152,28 @@ class ProjectController extends Controller
         ));
     }
 
+
+    // Update project
+
     // Update project
     public function update(Request $request, $id)
     {
         $project = Project::findOrFail($id);
 
-        abort_unless((int) $project->client_id === (int) auth()->id(), 403);
+        // Check project ownership
+        if ($project->client_id != auth()->id()) {
+            return redirect()
+                ->route('dashboard.my-projects.index')
+                ->with('error', 'You are not allowed to update this project.');
+        }
+
+        // Prevent updating assigned or completed projects
+        if (in_array($project->status, ['in_progress', 'completed'])) {
+            return redirect()
+                ->route('dashboard.my-projects.show', $project->id)
+                ->with('error', 'This project can no longer be edited.');
+        }
+
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
@@ -187,8 +211,10 @@ class ProjectController extends Controller
             ],
         ]);
 
+        // Keep existing attachments
         $attachments = $project->attachments ?? [];
 
+        // Upload new attachments
         if ($request->hasFile('attachments')) {
             foreach ($request->file('attachments') as $file) {
                 $path = $file->store('projects/attachments', 'public');
@@ -202,6 +228,7 @@ class ProjectController extends Controller
             }
         }
 
+        // Update project information
         $project->update([
             'category_id' => $validated['category_id'],
             'title' => $validated['title'],
@@ -212,9 +239,11 @@ class ProjectController extends Controller
             'budget_max' => $validated['budget_max'],
             'experience_level' => $validated['experience_level'],
             'deadline' => $validated['deadline'] ?? null,
+            'status' => 'pending',
             'is_active' => $validated['is_active'],
         ]);
 
+        // Update project skills
         $project->skills()->sync($validated['skills']);
 
         return redirect()

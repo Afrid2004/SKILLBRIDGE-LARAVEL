@@ -112,7 +112,7 @@
                     About Me
                 </h3>
 
-                <p class="text-sm text-slate-600 leading-7">
+                <p class="text-sm text-slate-600 leading-7 whitespace-pre-line">
                     {{ $profile?->about ?? 'Write something about yourself and your professional experience.' }}
                 </p>
             </div>
@@ -125,7 +125,7 @@
 
                 <div class="flex flex-wrap gap-2">
                     @forelse ($profile?->skills ?? [] as $skill)
-                        <span class="px-3 py-1.5 bg-primary-light text-primary text-sm font-medium rounded-lg">
+                        <span class="px-3 py-1.5 bg-primary/10 text-primary text-sm font-medium rounded-lg">
                             {{ $skill->name }}
                         </span>
                     @empty
@@ -142,10 +142,12 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
                     <div>
-                        <p class="text-xs text-slate-500 mb-1">Website</p>
-                        <p class="text-sm font-medium text-slate-800 break-all">
-                            {{ $profile?->website ?? 'Not added yet' }}
-                        </p>
+                        <div>
+                            <p class="text-xs text-slate-500 mb-1">Website</p>
+                            <p class="text-sm font-medium text-slate-800 break-all">
+                                {{ $profile?->website ?? 'Not added yet' }}
+                            </p>
+                        </div>
                     </div>
 
                     <div>

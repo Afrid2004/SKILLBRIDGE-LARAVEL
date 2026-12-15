@@ -108,7 +108,6 @@
         @endif
 
         @if ($project->status === 'pending')
-            {
             <div class="flex flex-wrap justify-end gap-3 rounded-xl border border-slate-200 bg-white p-5">
                 <form action="{{ route('admin.pending-projects.updateStatus', $project->id) }}" method="POST">
                     @csrf
@@ -130,7 +129,6 @@
                     </button>
                 </form>
             </div>
-            }
         @else
             @if ($project->status === 'open')
                 <div

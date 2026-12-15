@@ -1,4 +1,3 @@
-<?php $alreadyApplied = false; ?>
 @extends('layouts.frontend.app')
 
 @section('title', $project->title . ' - SkillBridge')
@@ -8,6 +7,40 @@
 
     <section class="bg-slate-50 py-15">
         <div class="container">
+
+            {{-- Success Message --}}
+            @if (session('success'))
+                <div
+                    class="mb-6 flex items-center gap-3 rounded-xl border border-green-200 bg-green-50 px-4 py-4 text-sm text-green-700">
+                    <i class="bi bi-check-circle-fill text-lg"></i>
+                    <p>{{ session('success') }}</p>
+                </div>
+            @endif
+
+            {{-- Error Message --}}
+            @if (session('error'))
+                <div
+                    class="mb-6 flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 px-4 py-4 text-sm text-red-700">
+                    <i class="bi bi-exclamation-circle-fill text-lg"></i>
+                    <p>{{ session('error') }}</p>
+                </div>
+            @endif
+
+            {{-- Validation Errors --}}
+            @if ($errors->any())
+                <div class="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-4 text-sm text-red-700">
+                    <p class="font-semibold mb-2">
+                        <i class="bi bi-exclamation-triangle-fill mr-1"></i>
+                        Please fix the following errors:
+                    </p>
+
+                    <ul class="list-disc pl-5 space-y-1">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
 
             <div class="grid grid-cols-12 gap-7">
 
@@ -96,7 +129,7 @@
 
                                     @foreach ($project->attachments as $attachment)
                                         <a href="{{ asset('storage/' . $attachment['path']) }}" target="_blank"
-                                            class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-white hover:border-primary/30">
+                                            class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-white hover:border-primary/30 cursor-pointer">
 
                                             <div
                                                 class="w-9 h-9 shrink-0 rounded-lg bg-blue-50 text-primary flex items-center justify-center">
@@ -157,10 +190,7 @@
 
                     <div class="lg:sticky lg:top-5 space-y-5">
 
-                        <!-- Budget -->
-
-                        {{-- Budget & Project Actions --}}
-
+                        <!-- Budget & Project Actions -->
                         <div class="bg-primary-light border border-slate-200 rounded-2xl p-4">
 
                             <p class="text-[11px] text-slate-500">
@@ -179,7 +209,7 @@
                             @auth
                                 @if (auth()->user()->hasRole('client') && auth()->id() == $project->client_id)
                                     <a href="{{ route('dashboard.my-projects.edit', $project->id) }}"
-                                        class="block w-full text-center bg-primary text-white py-3 rounded-xl font-medium mt-3 hover:opacity-90 transition">
+                                        class="block w-full text-center bg-primary text-white py-3 rounded-xl font-medium mt-3 hover:opacity-90 transition cursor-pointer">
                                         <i class="bi bi-pencil-square mr-1"></i>
                                         Manage Project
                                     </a>
@@ -190,15 +220,15 @@
                                             <i class="bi bi-clock-history mr-1"></i>
                                             Application Deadline Passed
                                         </div>
-                                    @elseif ($alreadyApplied)
-                                        <button type="button" disabled
-                                            class="w-full bg-slate-300 text-slate-600 py-3 rounded-xl font-medium mt-3 cursor-not-allowed">
-                                            <i class="bi bi-check-circle mr-1"></i>
-                                            Already Applied
-                                        </button>
+                                    @elseif ($proposal)
+                                        <a href="{{ route('proposals.edit', $proposal->id) }}"
+                                            class="block w-full text-center bg-primary text-white py-3 rounded-xl font-medium mt-3 hover:opacity-90 transition cursor-pointer">
+                                            <i class="bi bi-pencil-square mr-1"></i>
+                                            Edit Proposal
+                                        </a>
                                     @else
-                                        <a href="#"
-                                            class="block w-full text-center bg-primary text-white py-3 rounded-xl font-medium mt-3 hover:opacity-90 transition">
+                                        <a href="{{ route('tasks.submit-proposal', $project->id) }}"
+                                            class="block w-full text-center bg-primary text-white py-3 rounded-xl font-medium mt-3 hover:opacity-90 transition cursor-pointer">
                                             <i class="bi bi-send mr-1"></i>
                                             Submit a Proposal
                                         </a>
@@ -206,7 +236,7 @@
                                 @endif
                             @else
                                 <a href="{{ route('login') }}"
-                                    class="block w-full text-center bg-primary text-white py-3 rounded-xl font-medium mt-3 hover:opacity-90 transition">
+                                    class="block w-full text-center bg-primary text-white py-3 rounded-xl font-medium mt-3 hover:opacity-90 transition cursor-pointer">
                                     <i class="bi bi-box-arrow-in-right mr-1"></i>
                                     Login to Apply
                                 </a>
@@ -221,8 +251,6 @@
                             @endif
 
                         </div>
-
-
 
                         <!-- Project Facts -->
                         <div class="bg-primary-light border border-slate-200 rounded-2xl p-4">

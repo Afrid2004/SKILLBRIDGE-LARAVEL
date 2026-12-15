@@ -65,7 +65,7 @@ $menus = [
                                     substr($name[0], 0, 1) . (isset($name[1]) ? substr($name[1], 0, 1) : ''),
                                 );
                             @endphp
-                            <a href="#"
+                            <a href="{{ route('dashboard') }}"
                                 class="flex items-center gap-2 text-sm rounded-4xl border pr-3 border-gray-200/70 p-2 hover:bg-gray-100 duration-150">
                                 <span
                                     class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-xs font-semibold">

@@ -56,4 +56,8 @@ class User extends Authenticatable
     {
         return $this->hasOne(FreelancerProfile::class);
     }
+    public function proposals()
+    {
+        return $this->hasMany(Proposal::class, 'freelancer_id');
+    }
 }
